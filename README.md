@@ -9,7 +9,8 @@ You tell the app the task you keep putting off. Maa sends you a voice note in yo
 It works in Hinglish, Indian English, Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati and Punjabi.
 
 ## Demo
-- Video (about 2 minutes): [link, viewable by anyone]
+- Video (about 2 minutes): https://drive.google.com/file/d/1pNMLdTgRIuhmBohqJmbeKI0uOLmso1zL/view
+- Post on X: https://x.com/RajvanshSingh29/status/2137981786340892808
 - Live link: not deployed yet; run it locally with the steps below
 
 ## Sarvam products used
