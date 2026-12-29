@@ -1,7 +1,7 @@
 # Maa ka call 📞
 
 **Track:** Resolution: Stop Procrastinating
-**Team:** [Your name, your email]
+**Team:** Rajvansh Singh
 
 ## What it does
 You tell the app the task you keep putting off. Maa sends you a voice note in your language: a loving roast and one tiny first step you can do in the next five minutes. Press "Baad mein karunga" and the family escalates: Maa calls again with more guilt, then Papa, then the dreaded Sharma ji ka beta comparison. Press "Ho gaya, Maa!" once you've started.
@@ -10,7 +10,7 @@ It works in Hinglish, Indian English, Bengali, Tamil, Telugu, Kannada, Malayalam
 
 ## Demo
 - Video (about 2 minutes): [link, viewable by anyone]
-- Live link: [link, if deployed]
+- Live link: not deployed yet; run it locally with the steps below
 
 ## Sarvam products used
 | Product | What it does here |
@@ -22,7 +22,7 @@ It works in Hinglish, Indian English, Bengali, Tamil, Telugu, Kannada, Malayalam
 Task + language → Sarvam chat model writes the note for the current family member → Sarvam text-to-speech speaks it → the browser plays it. Each "baad mein" moves one step up the family ladder.
 
 ## How to run it
-1. `git clone [repo url] && cd maa-ka-call`
+1. `git clone https://github.com/RajvanshSingh4/maa-ka-call && cd maa-ka-call`
 2. `pip install -r requirements.txt`
 3. `cp .env.example .env` and put your Sarvam API key in `.env`
 4. `python app.py`, then open http://localhost:5000
