@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maa ka call</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; background: #fff8f0; color: #2b2118; }
+  h1 { margin-bottom: 4px; }
+  .sub { color: #7a6656; margin-top: 0; }
+  textarea, select, button { width: 100%; font-size: 16px; padding: 10px; margin-top: 10px; border-radius: 10px; border: 1px solid #d9c6b4; box-sizing: border-box; }
+  button { background: #e2622b; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+  button.later { background: #fff; color: #e2622b; border: 2px solid #e2622b; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .call { margin-top: 24px; padding: 16px; border-radius: 14px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.06); display: none; }
+  .who { font-weight: 700; font-size: 18px; }
+  .ladder { display: flex; gap: 6px; margin: 10px 0; }
+  .ladder span { flex: 1; height: 6px; border-radius: 3px; background: #eee; }
+  .ladder span.on { background: #e2622b; }
+  .err { color: #b00020; margin-top: 10px; }
+  audio { width: 100%; margin-top: 10px; }
+</style>
+</head>
+<body>
+  <h1>📞 Maa ka call</h1>
+  <p class="sub">Tell Maa what you keep putting off. Say "baad mein" and the family escalates.</p>
+
+  <textarea id="task" rows="2" placeholder="e.g. Gym jaana, tax file karna, resume update karna"></textarea>
+  <select id="lang">
+    {% for code, name in langs.items() %}<option value="{{ code }}">{{ name.split(' (')[0] }}</option>{% endfor %}
+  </select>
+  <button id="go">Call Maa</button>
+
+  <div class="call" id="call">
+    <div class="who" id="who"></div>
+    <div class="ladder" id="ladder"><span></span><span></span><span></span><span></span></div>
+    <p id="text"></p>
+    <audio id="player" controls></audio>
+    <button class="later" id="later">Baad mein karunga 😴</button>
+    <button id="done">Ho gaya, Maa! ✅</button>
+  </div>
+  <div class="err" id="err"></div>
+
+<script>
+let level = 0;
+const $ = id => document.getElementById(id);
+
+async function call() {
+  $('err').textContent = '';
+  const btns = [$('go'), $('later')];
+  btns.forEach(b => b.disabled = true);
+  try {
+    const r = await fetch('/nudge', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({task: $('task').value, lang: $('lang').value, level})
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || 'Something went wrong');
+    $('call').style.display = 'block';
+    $('who').textContent = '📞 ' + d.who + ' is calling…';
+    $('text').textContent = d.text;
+    [...$('ladder').children].forEach((s, i) => s.classList.toggle('on', i <= d.level));
+    $('player').src = 'data:audio/wav;base64,' + d.audio;
+    $('player').play();
+    $('later').style.display = d.last ? 'none' : 'block';
+  } catch (e) { $('err').textContent = e.message; }
+  btns.forEach(b => b.disabled = false);
+}
+
+$('go').onclick = () => { level = 0; call(); };
+$('later').onclick = () => { level += 1; call(); };
+$('done').onclick = () => {
+  $('who').textContent = '🎉 Maa is proud of you!';
+  $('text').textContent = 'Task started. Sharma ji ka beta is nervous now.';
+  $('later').style.display = 'none';
+  $('player').pause();
+};
+</script>
+</body>
+</html>
